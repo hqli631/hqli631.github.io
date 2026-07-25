@@ -50,11 +50,11 @@
             align-items: flex-start;
         }
 
-        /* 左侧信息卡片 (调整为 310px，黄金比例不换行) */
+        /* 左侧信息卡片 (调整为 270px) */
         .sidebar {
-            width: 310px;
+            width: 270px;
             background: #fff;
-            padding: 30px 20px;
+            padding: 30px 15px; /* 略微减小左右内边距，给文字更多空间 */
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             text-align: center;
@@ -66,12 +66,11 @@
         .name { font-size: 1.6em; font-weight: 700; margin-bottom: 5px; color: #222; }
         .bio { font-size: 0.95em; color: #666; margin-bottom: 25px; line-height: 1.5; }
         .contact-list { list-style: none; padding: 0; margin: 0; text-align: left; }
-        /* 优化列表布局，确保图标和文字对齐且不换行 */
-        .contact-list li { margin-bottom: 12px; font-size: 0.9em; display: flex; align-items: center; color: #555; gap: 10px; }
-        .contact-list i { width: 20px; text-align: center; color: #035397; font-size: 1.1em; flex-shrink: 0; }
-        .contact-list a { color: #035397; text-decoration: none; white-space: nowrap; }
+        .contact-list li { margin-bottom: 12px; font-size: 0.9em; display: flex; align-items: flex-start; color: #555; gap: 10px; }
+        .contact-list i { width: 20px; text-align: center; color: #035397; font-size: 1.1em; flex-shrink: 0; margin-top: 4px; }
+        /* 取消了 nowrap 并添加 break-word，防止270px下邮箱过长溢出屏幕 */
+        .contact-list a { color: #035397; text-decoration: none; word-break: break-word; }
         .contact-list a:hover { text-decoration: underline; }
-        .contact-list span { white-space: nowrap; }
 
         /* 右侧内容区 */
         .main-content { flex-grow: 1; min-width: 0; }
@@ -117,8 +116,8 @@
             display: flex; align-items: baseline; margin-bottom: 12px; 
             border-bottom: 1px dashed #eee; padding-bottom: 8px;
         }
-        /* 时间字号恢复为正常大小 1em，加宽一点以防挤压 */
-        .award-date { font-family: monospace; color: #888; margin-right: 15px; font-size: 1em; width: 85px; flex-shrink: 0; }
+        /* 时间字号改为 1.1em，并加宽防止与文字挤压 */
+        .award-date { font-family: monospace; color: #888; margin-right: 15px; font-size: 1.1em; width: 95px; flex-shrink: 0; }
         .award-content { flex-grow: 1; }
 
         @media (max-width: 800px) {
@@ -180,7 +179,7 @@
             <div id="about-zh" class="section-title"><i class="fas fa-user-astronaut"></i> 个人简介</div>
             <div class="card intro-text">
                 <p>你好！我是<strong>李汇泉</strong>，目前就读于<strong>哈尔滨工业大学（985/211）</strong>交通科学与工程学院，主修交通设备与控制工程专业。</p>
-                <p>在校期间，我不仅在专业核心课程中保持优异成绩（<strong>GPA 3.82，稳居专业 Top 5</strong>），更积极投身于前沿交叉领域的科研实践。我参与了多项国家级创新创业项目，研究内容涵盖无人机智能巡航与目标检测、时空图神经网络等，并在 SCI 一区及 EI 国际会议上投稿/发表论文，同时拥有多项国家发明专利申请。</p>
+                <p>在校期间，我不仅在专业核心课程中保持优异成绩（<strong>GPA 3.82，专业 Top 5</strong>），更积极投身于前沿交叉领域的科研实践。我参与了多项国家级创新创业项目，研究内容涵盖无人机智能巡航与目标检测、时空图神经网络等，并在 SCI 一区及 EI 国际会议上投稿/发表论文，同时拥有多项国家发明专利申请。</p>
                 <p>我性格踏实严谨，具备独立钻研底层逻辑的定力，同时也十分乐于在团队中交流学术火花、攻克技术瓶颈。未来，我期望能在<strong>计算机视觉（CV）、人工智能及数据驱动的智能决策</strong>等领域继续深造，探索前沿算法的底层逻辑，并致力于用 AI 解决更多极具挑战性的实际工程问题。</p>
             </div>
 
@@ -194,7 +193,7 @@
                 <div style="color: #666; margin-bottom: 10px;">交通科学与工程学院 · 交通设备与控制工程专业 (本科)</div>
                 <ul class="info-ul">
                     <li><span class="badge">成绩排名</span> GPA 3.82 / 4.0 | 专业排名 5/62 | 学分绩 91.71</li>
-                    <li><span class="badge">外语水平</span> 国家英语六级 (CET-6) 524 分</li>
+                    <li><span class="badge">外语水平</span> 国家英语四级 (CET-4) 614 分，国家英语六级 (CET-6) 524 分</li>
                     <li><span class="badge">核心课程</span> 高等数学(97)、线性代数(96)、信号与系统(96.6)、自动控制原理(94.1)、数据结构与算法(95.1)</li>
                 </ul>
             </div>
@@ -302,7 +301,7 @@
             <div id="about-en" class="section-title"><i class="fas fa-user-astronaut"></i> About Me</div>
             <div class="card intro-text">
                 <p>Hello! I am <strong>Huiquan Li</strong>, an undergraduate student at the School of Transportation Science and Engineering, <strong>Harbin Institute of Technology (HIT)</strong>.</p>
-                <p>During my undergraduate studies, I have maintained an outstanding academic record (<strong>GPA 3.82, Top 5 in the major</strong>) while actively engaging in interdisciplinary research. I have participated in multiple National Innovation Training Programs, focusing on UAV-based intelligent inspection, object detection, and spatiotemporal graph neural networks. My research efforts have led to paper submissions and acceptances in top-tier journals (SCI Q1) and EI conferences, alongside several national invention patent applications.</p>
+                <p>During my undergraduate studies, I have maintained an outstanding academic record (<strong>GPA 3.82, Top 5</strong>) while actively engaging in interdisciplinary research. I have participated in multiple National Innovation Training Programs, focusing on UAV-based intelligent inspection, object detection, and spatiotemporal graph neural networks. My research efforts have led to paper submissions and acceptances in top-tier journals (SCI Q1) and EI conferences, alongside several national invention patent applications.</p>
                 <p>I am rigorous, highly motivated, and possess strong independent learning abilities. I also enjoy collaborative environments where I can exchange ideas and tackle technical challenges with my team. Moving forward, I aim to pursue further studies in <strong>Computer Vision (CV), Artificial Intelligence (AI), and Data-Driven Decision Making</strong>, dedicating myself to exploring the underlying logic of cutting-edge algorithms and solving real-world engineering problems using AI.</p>
             </div>
 
@@ -315,6 +314,7 @@
                 <div style="color: #666; margin-bottom: 10px;">B.Eng. in Traffic Equipment and Control Engineering</div>
                 <ul class="info-ul">
                     <li><span class="badge">GPA</span> 3.82 / 4.0 | Major Rank: 5/62</li>
+                    <li><span class="badge">English</span> CET-4: 614 | CET-6: 524</li>
                     <li><span class="badge">Core Courses</span> Advanced Math (97), Linear Algebra (96), Signals & Systems (96.6), Control Principles (94.1), Data Structures (95.1)</li>
                 </ul>
             </div>
