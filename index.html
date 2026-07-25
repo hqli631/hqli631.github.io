@@ -50,9 +50,9 @@
             align-items: flex-start;
         }
 
-        /* 左侧信息卡片 */
+        /* 左侧信息卡片 (加宽至 340px，防止内容换行) */
         .sidebar {
-            width: 280px;
+            width: 340px;
             background: #fff;
             padding: 30px 20px;
             border-radius: 12px;
@@ -60,18 +60,21 @@
             text-align: center;
             position: sticky;
             top: 90px;
+            flex-shrink: 0;
         }
-        .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #035397; margin-bottom: 15px; }
-        .name { font-size: 1.5em; font-weight: 700; margin-bottom: 5px; color: #222; }
-        .bio { font-size: 0.9em; color: #666; margin-bottom: 20px; }
+        .avatar { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid #035397; margin-bottom: 15px; }
+        .name { font-size: 1.6em; font-weight: 700; margin-bottom: 5px; color: #222; }
+        .bio { font-size: 0.95em; color: #666; margin-bottom: 25px; line-height: 1.5; }
         .contact-list { list-style: none; padding: 0; margin: 0; text-align: left; }
-        .contact-list li { margin-bottom: 12px; font-size: 0.9em; display: flex; align-items: center; color: #555; }
-        .contact-list i { width: 25px; color: #035397; font-size: 1.1em; }
-        .contact-list a { color: #035397; text-decoration: none; word-break: break-all; }
+        /* 优化列表布局，确保图标和文字对齐且不换行 */
+        .contact-list li { margin-bottom: 12px; font-size: 0.9em; display: flex; align-items: center; color: #555; gap: 10px; }
+        .contact-list i { width: 20px; text-align: center; color: #035397; font-size: 1.1em; flex-shrink: 0; }
+        .contact-list a { color: #035397; text-decoration: none; white-space: nowrap; }
         .contact-list a:hover { text-decoration: underline; }
+        .contact-list span { white-space: nowrap; }
 
         /* 右侧内容区 */
-        .main-content { flex-grow: 1; }
+        .main-content { flex-grow: 1; min-width: 0; } /* min-width: 0 防止 flex 子项溢出 */
         .section-title {
             font-size: 1.5em; color: #035397; border-bottom: 2px solid #035397;
             padding-bottom: 8px; margin: 0 0 20px 0; display: flex; align-items: center; gap: 10px;
@@ -101,7 +104,7 @@
 
         .item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
         .item-title { font-weight: 700; font-size: 1.1em; color: #222; line-height: 1.4; }
-        .item-date { font-size: 0.9em; color: #888; white-space: nowrap; margin-left: 15px; }
+        .item-date { font-size: 0.9em; color: #888; white-space: nowrap; margin-left: 15px; flex-shrink: 0; }
         .info-ul { padding-left: 20px; margin: 0; color: #444; }
         .info-ul li { margin-bottom: 8px; }
         
@@ -124,6 +127,7 @@
             .item-date { margin-left: 0; margin-top: 5px; }
             .award-list li { flex-direction: column; }
             .award-date { margin-bottom: 5px; }
+            .contact-list li { flex-wrap: wrap; }
         }
         
         .en-version { display: none; }
@@ -162,10 +166,10 @@
             <div class="name">李汇泉</div>
             <div class="bio">哈尔滨工业大学<br>交通设备与控制工程</div>
             <ul class="contact-list">
-                <li><i class="fas fa-map-marker-alt"></i> 哈尔滨, 中国</li>
+                <li><i class="fas fa-map-marker-alt"></i> <span>哈尔滨, 中国</span></li>
                 <li><i class="fas fa-envelope"></i> <a href="mailto:2023110805@stu.hit.edu.cn">2023110805@stu.hit.edu.cn</a></li>
-                <li><i class="fas fa-phone"></i> 18712517002</li>
-                <li><i class="fas fa-id-card"></i> 学号: 2023110805</li>
+                <li><i class="fas fa-phone"></i> <span>18712517002</span></li>
+                <li><i class="fas fa-id-card"></i> <span>学号: 2023110805</span></li>
             </ul>
         </div>
 
@@ -175,8 +179,8 @@
             <div id="about-zh" class="section-title"><i class="fas fa-user-astronaut"></i> 个人简介</div>
             <div class="card intro-text">
                 <p>你好！我是<strong>李汇泉</strong>，目前就读于<strong>哈尔滨工业大学（985/211）</strong>交通科学与工程学院，主修交通设备与控制工程专业。</p>
-                <p>我致力于探索<strong>智能交通系统、深度学习算法应用与数理优化建模</strong>的交叉领域。在校期间，我不仅在专业核心课程中保持优异成绩（GPA 3.82，稳居专业前10%），更积极投身于前沿科研实践。我参与了多项国家级创新创业项目，研究内容涵盖无人机智能巡航与目标检测、交通时空图神经网络等，并在 SCI 一区及 EI 国际会议上投稿/发表论文，同时拥有多项国家发明专利申请。</p>
-                <p>我性格踏实严谨，具备独立钻研底层逻辑的定力，同时也十分乐于在团队中交流学术火花、攻克技术瓶颈。未来，我期望能在交通大数据与人工智能相关领域继续深造，用前沿算法解决实际工程问题。</p>
+                <p>在校期间，我不仅在专业核心课程中保持优异成绩（GPA 3.82，稳居专业前10%），更积极投身于前沿交叉领域的科研实践。我参与了多项国家级创新创业项目，研究内容涵盖无人机智能巡航与目标检测、时空图神经网络等，并在 SCI 一区及 EI 国际会议上投稿/发表论文，同时拥有多项国家发明专利申请。</p>
+                <p>我性格踏实严谨，具备独立钻研底层逻辑的定力，同时也十分乐于在团队中交流学术火花、攻克技术瓶颈。未来，我期望能在<strong>计算机视觉（CV）、人工智能及数据驱动的智能决策</strong>等领域继续深造，探索前沿算法的底层逻辑，并致力于用 AI 解决更多极具挑战性的实际工程问题。</p>
             </div>
 
             <!-- 教育背景 -->
@@ -206,7 +210,7 @@
                     <li><strong>研究内容：</strong> 聚焦居住区车辆违规停放行为，基于遗传算法优化无人机调度间隔，依托GPS实现全域自主飞行巡航；引入改进型 LPRNet 网络模型实现车牌端到端高精识别；深度重构 Hyper-YOLOv1.1 框架，显著提升车辆违章特征检测精度。</li>
                     <li><strong>核心成果：</strong>
                         <ul>
-                            <li><span class="badge badge-red">SCI一区论文</span> <em>Dual-Threshold Constrained Hyper-YOLO Framework...</em>, IEEE T-ITS (Under Review, <strong>本人二作</strong>, 导师一作)。</li>
+                            <li><span class="badge badge-red">SCI一区论文</span> <em>Dual-Threshold Constrained Hyper-YOLO Framework for Fine-Grained Illegal Parking Detection</em>, IEEE T-ITS (Under Review, <strong>本人二作</strong>, 导师一作)。</li>
                             <li><span class="badge">国家发明专利</span> 申请3项专利（涵盖基于SWOT-AHP管理方法、飞行器自动巡检、无人机视角检测等）。</li>
                             <li><span class="badge badge-gold">国家级立项</span> 入选国家级大学生创新创业计划立项。</li>
                         </ul>
@@ -223,7 +227,7 @@
                     <li><strong>研究内容：</strong> 针对当前高速静态路径诱导局限，融合多模态数据构建聚类模型，精准刻画微观车辆行为画像；依托时空图注意力网络生成多策略个性化动态路由，耦合动态时空知识图谱开展态势因果溯源，驱动路网效能全局均衡。</li>
                     <li><strong>核心成果：</strong> 
                         <ul>
-                            <li><span class="badge badge-red">EI会议论文</span> <em>Knowledge-Enhanced Graph Neural Network for Traffic Flow Prediction</em>, CCSSTA (已被接收, <strong>本人一作</strong>)。</li>
+                            <li><span class="badge badge-red">EI会议论文</span> <em>Knowledge-Enhanced Graph Neural Network for Spatiotemporal Traffic State Prediction</em>, CCSSTA (已被接收, <strong>本人一作</strong>)。</li>
                             <li><span class="badge">国家发明专利</span> 申请3项专利（涵盖时空知识图谱预测、时空行为画像构建、协同过滤个性化交通推荐等）。</li>
                             <li><span class="badge badge-gold">国家级立项</span> 入选国家级大学生创新创业计划立项。</li>
                         </ul>
@@ -285,9 +289,10 @@
             <div class="name">Huiquan Li</div>
             <div class="bio">Harbin Institute of Technology<br>Traffic Equipment & Control Eng.</div>
             <ul class="contact-list">
-                <li><i class="fas fa-map-marker-alt"></i> Harbin, China</li>
+                <li><i class="fas fa-map-marker-alt"></i> <span>Harbin, China</span></li>
                 <li><i class="fas fa-envelope"></i> <a href="mailto:2023110805@stu.hit.edu.cn">2023110805@stu.hit.edu.cn</a></li>
-                <li><i class="fas fa-phone"></i> (+86) 18712517002</li>
+                <li><i class="fas fa-phone"></i> <span>(+86) 18712517002</span></li>
+                <li><i class="fas fa-id-card"></i> <span>ID: 2023110805</span></li>
             </ul>
         </div>
 
@@ -295,9 +300,9 @@
         <div class="main-content">
             <div id="about-en" class="section-title"><i class="fas fa-user-astronaut"></i> About Me</div>
             <div class="card intro-text">
-                <p>Hello! I am <strong>Huiquan Li</strong>, an undergraduate student majoring in Traffic Equipment and Control Engineering at the School of Transportation Science and Engineering, <strong>Harbin Institute of Technology (HIT)</strong>.</p>
-                <p>My academic interests lie at the intersection of <strong>Intelligent Transportation Systems (ITS), deep learning algorithms, and mathematical optimization</strong>. I have maintained an outstanding academic record (GPA 3.82, top 10% in the major) while actively engaging in cutting-edge research. I have participated in multiple National Innovation Training Programs, focusing on UAV-based intelligent inspection, target detection, and spatiotemporal graph neural networks. My research efforts have led to paper submissions/acceptances in top-tier journals (SCI Q1) and EI conferences, alongside several national invention patent applications.</p>
-                <p>I am rigorous, highly motivated, and possess strong independent learning abilities. I also enjoy collaborative environments where I can exchange ideas and tackle technical challenges with my team. Moving forward, I aim to pursue further studies and dedicate myself to solving real-world engineering problems using advanced AI algorithms in the transportation domain.</p>
+                <p>Hello! I am <strong>Huiquan Li</strong>, an undergraduate student at the School of Transportation Science and Engineering, <strong>Harbin Institute of Technology (HIT)</strong>.</p>
+                <p>During my undergraduate studies, I have maintained an outstanding academic record (GPA 3.82, top 10% in the major) while actively engaging in interdisciplinary research. I have participated in multiple National Innovation Training Programs, focusing on UAV-based intelligent inspection, object detection, and spatiotemporal graph neural networks. My research efforts have led to paper submissions and acceptances in top-tier journals (SCI Q1) and EI conferences, alongside several national invention patent applications.</p>
+                <p>I am rigorous, highly motivated, and possess strong independent learning abilities. I also enjoy collaborative environments where I can exchange ideas and tackle technical challenges with my team. Moving forward, I aim to pursue further studies in <strong>Computer Vision (CV), Artificial Intelligence (AI), and Data-Driven Decision Making</strong>, dedicating myself to exploring the underlying logic of cutting-edge algorithms and solving real-world engineering problems using AI.</p>
             </div>
 
             <div id="edu-en" class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
@@ -323,7 +328,7 @@
                     <li><strong>Research:</strong> Optimized UAV scheduling based on genetic algorithms and reconstructed the Hyper-YOLO framework to significantly improve fine-grained illegal roadside parking detection accuracy.</li>
                     <li><strong>Outcomes:</strong> 
                         <ul>
-                            <li><span class="badge badge-red">SCI Q1</span> <em>Dual-Threshold Constrained Hyper-YOLO...</em>, IEEE T-ITS (Under Review, <strong>2nd Author</strong>)</li>
+                            <li><span class="badge badge-red">SCI Q1</span> <em>Dual-Threshold Constrained Hyper-YOLO Framework for Fine-Grained Illegal Parking Detection</em>, IEEE T-ITS (Under Review, <strong>2nd Author</strong>)</li>
                             <li><span class="badge">Patents</span> 3 National Invention Patents applied.</li>
                         </ul>
                     </li>
@@ -339,7 +344,7 @@
                     <li><strong>Research:</strong> Utilized spatiotemporal graph attention networks (GAT) to generate personalized dynamic routing and built dynamic knowledge graphs for causal tracing of traffic situations.</li>
                     <li><strong>Outcomes:</strong>
                         <ul>
-                            <li><span class="badge badge-red">EI Conf.</span> <em>Knowledge-Enhanced Graph Neural Network...</em>, CCSSTA (Accepted, <strong>1st Author</strong>)</li>
+                            <li><span class="badge badge-red">EI Conf.</span> <em>Knowledge-Enhanced Graph Neural Network for Spatiotemporal Traffic State Prediction</em>, CCSSTA (Accepted, <strong>1st Author</strong>)</li>
                             <li><span class="badge">Patents</span> 3 National Invention Patents applied.</li>
                         </ul>
                     </li>
